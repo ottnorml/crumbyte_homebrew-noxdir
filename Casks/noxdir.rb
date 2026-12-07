@@ -37,9 +37,9 @@ cask "noxdir" do
   zsh_completion "completion/noxdir.zsh"
   fish_completion "completion/noxdir.fish"
 
-  postflight do
-    if system_command("/usr/bin/xattr", args: ["-h"]).exit_status == 0
-      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/noxdir"]
+  postflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/noxdir"]
     end
   end
 
