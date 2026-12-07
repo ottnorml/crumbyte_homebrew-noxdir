@@ -8,6 +8,7 @@ Homebrew casks for [Noxdir](https://github.com/crumbyte/noxdir), a terminal util
 
 ```bash
 brew tap crumbyte/noxdir
+brew trust --cask crumbyte/noxdir/noxdir
 brew install --cask noxdir
 ```
 
@@ -17,11 +18,14 @@ Nightly builds are intended for testing and may be less stable.
 
 ```bash
 brew tap crumbyte/noxdir
+brew trust --cask crumbyte/noxdir/noxdir-nightly
 brew uninstall --cask noxdir # If the stable version was installed previously
 brew install --cask noxdir-nightly
 ```
 
 The stable and nightly casks install the same executable, manual page and shell completions. Uninstall one before switching to the other.
+
+Homebrew requires explicit trust for third-party packages. Alternatively, use `brew install --cask crumbyte/noxdir/noxdir` or `brew install --cask crumbyte/noxdir/noxdir-nightly` (after uninstalling the other variant if necessary); installing by the fully qualified name trusts only that cask. See [Homebrew Tap Trust](https://docs.brew.sh/Tap-Trust).
 
 ## Usage
 
